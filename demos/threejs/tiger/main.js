@@ -184,7 +184,7 @@ function main(){
 
   JEELIZFACEFILTER.init({
     videoSettings: {
-        rotate: 0
+        rotate: window.innerHeight > window.innerWidth ? 90 : 0
     },
     canvasId: 'jeeFaceFilterCanvas',
     NNCPath: '../../../neuralNets/', // path of NN_DEFAULT.json file
