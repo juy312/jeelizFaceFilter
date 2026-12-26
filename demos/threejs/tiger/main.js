@@ -178,6 +178,10 @@ function init_threeScene(spec){
 
 // Entry point:
 function main(){
+  const canvas = document.getElementById('jeeFaceFilterCanvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
   JEELIZFACEFILTER.init({
     canvasId: 'jeeFaceFilterCanvas',
     NNCPath: '../../../neuralNets/', // path of NN_DEFAULT.json file
