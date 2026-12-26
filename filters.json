@@ -1,0 +1,23 @@
+[
+  {
+    "id": "tiger",
+    "name": "Tiger",
+    "emoji": "🐯",
+    "category": "Animals",
+    "path": "demos/threejs/tiger/"
+  },
+  {
+    "id": "dog",
+    "name": "Dog",
+    "emoji": "🐶",
+    "category": "Animals",
+    "path": "demos/threejs/dog_face/"
+  },
+  {
+    "id": "funny",
+    "name": "Funny Face",
+    "emoji": "🤪",
+    "category": "Funny",
+    "path": "demos/threejs/faceDeform/"
+  }
+]
