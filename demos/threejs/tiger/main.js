@@ -178,14 +178,18 @@ function init_threeScene(spec){
 
 // Entry point:
 function main(){
-  const canvas = document.getElementById('jeeFaceFilterCanvas');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  JeelizResizer.size_canvas({
+    canvasId: 'jeeFaceFilterCanvas',
+    isFullScreen: true,
+    callback: function(isError, bestVideoSettings){
+      init_faceFilter(bestVideoSettings);
+    }
+  });
+}
 
+function init_faceFilter(videoSettings){
   JEELIZFACEFILTER.init({
-    videoSettings: {
-        rotate: 0
-    },
+    videoSettings: videoSettings,
     canvasId: 'jeeFaceFilterCanvas',
     NNCPath: '../../../neuralNets/', // path of NN_DEFAULT.json file
     callbackReady: function(errCode, spec){
