@@ -184,7 +184,7 @@ function main(){
 
   JEELIZFACEFILTER.init({
     videoSettings: {
-        rotate: window.innerHeight > window.innerWidth ? 180 : 0
+        rotate: 0
     },
     canvasId: 'jeeFaceFilterCanvas',
     NNCPath: '../../../neuralNets/', // path of NN_DEFAULT.json file
@@ -196,6 +196,28 @@ function main(){
 
       console.log('INFO: JEELIZFACEFILTER IS READY');
       init_threeScene(spec);
+            let angle = 0;
+      
+      const rotateBtn = document.createElement('button');
+      rotateBtn.textContent = 'Rotate: 0°';
+      
+      rotateBtn.style.cssText =
+        'position:fixed;top:10px;right:10px;' +
+        'z-index:99999;padding:12px;' +
+        'background:#6633cc;color:white;' +
+        'border:0;border-radius:8px;font-size:18px;';
+      
+      document.body.appendChild(rotateBtn);
+      
+      rotateBtn.onclick = function(){
+        angle = (angle + 90) % 360;
+        const rotation = angle === 270 ? -90 : angle;
+      
+        JEELIZFACEFILTER.set_videoOrientation(rotation, false);
+        JEELIZFACEFILTER.resize();
+      
+        rotateBtn.textContent = 'Rotate: ' + rotation + '°';
+      };
     },
 
     // called at each render iteration (drawing loop):
