@@ -271,6 +271,7 @@ function main(){
 
   JeelizResizer.size_canvas({
     canvasId: 'jeeFaceFilterCanvas',
+    isFullScreen: false,
     callback: function(isError, bestVideoSettings){
       init_faceFilter(bestVideoSettings);
     }
@@ -291,6 +292,27 @@ function init_faceFilter(videoSettings){
 
       console.log('INFO: JEELIZFACEFILTER IS READY');
       init_threeScene(spec);
+      // Match the Portal Tiger preview rotation control.
+      let angle = 0;
+      let rotateBtn = document.getElementById('portalRotateButton');
+      if (!rotateBtn) {
+        rotateBtn = document.createElement('button');
+        rotateBtn.id = 'portalRotateButton';
+        document.body.appendChild(rotateBtn);
+      }
+      rotateBtn.textContent = 'Rotate: 0°';
+      rotateBtn.style.cssText =
+        'position:fixed;top:10px;right:10px;' +
+        'z-index:99999;padding:12px;' +
+        'background:#6633cc;color:white;' +
+        'border:0;border-radius:8px;font-size:18px;';
+      rotateBtn.onclick = function(){
+        angle = (angle + 90) % 360;
+        const rotation = angle === 270 ? -90 : angle;
+        JEELIZFACEFILTER.set_videoOrientation(rotation, false);
+        JEELIZFACEFILTER.resize();
+        rotateBtn.textContent = 'Rotate: ' + rotation + '°';
+      };
     }, // end callbackReady()
 
     // called at each render iteration (drawing loop)
