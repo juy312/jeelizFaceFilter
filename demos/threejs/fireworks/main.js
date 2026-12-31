@@ -1,6 +1,6 @@
 // SETTINGS of this demo:
 const SETTINGS = {
-  numberRockets: 9,
+  numberRockets: 4,
   radiusEnd: 100,
   animationDuration: 2000 // in ms
 };
@@ -71,7 +71,7 @@ function init_threeScene(spec) {
   const colors = ['red', 'yellow', 'green', 'blue', 'pink', 'red', 'yellow', 'green', 'blue', 'yellow'];
   const PARTCONTOBJ3D = new THREE.Object3D();
 
-  colors.forEach((color) => {
+  colors.slice(0, SETTINGS.numberRockets+1).forEach((color) => {
     const PARTICLESINSTANCE = [];
     const PARTICLESOBJ3D = new THREE.Object3D();
 
@@ -80,7 +80,7 @@ function init_threeScene(spec) {
       blending: THREE.AdditiveBlending
     });
 
-    for (let i = 0; i <= 100; i++) {
+    for (let i = 0; i <= 40; i++) {
       const particle = new THREE.Sprite(particleMaterial);
 
       particle.renderOrder = 100000;
@@ -201,6 +201,7 @@ function animate_particle( particle, rocket, index ) {
 function main(){
   JeelizResizer.size_canvas({
     canvasId: 'jeeFaceFilterCanvas',
+    isFullScreen: false,
     callback: function(isError, bestVideoSettings){
       init_faceFilter(bestVideoSettings);
     }
@@ -221,6 +222,7 @@ function init_faceFilter(videoSettings){
 
       console.log('INFO: JEELIZFACEFILTER IS READY');
       init_threeScene(spec);
+let angle=0; const rotateBtn=document.createElement('button'); rotateBtn.textContent='Rotate: 0°'; rotateBtn.style.cssText='position:fixed;top:10px;right:10px;z-index:99999;padding:12px;background:#6633cc;color:white;border:0;border-radius:8px;font-size:18px';document.body.appendChild(rotateBtn);rotateBtn.onclick=function(){angle=(angle+90)%360;const rotation=angle===270?-90:angle;JEELIZFACEFILTER.set_videoOrientation(rotation,false);JEELIZFACEFILTER.resize();rotateBtn.textContent='Rotate: '+rotation+'°';};
     },
 
     // called at each render iteration (drawing loop)

@@ -24,6 +24,7 @@ const SETTINGS = {
 
 // some globalz:
 let CV = null, CANVAS2D = null, CTX = null, GL = null, CANVASTEXTURE = null, CANVASTEXTURENEEDSUPDATE = false;
+let LASTASPECT=0;
 let PROJMATRIX = null, PROJMATRIXNEEDSUPDATE = true;
 let VBO_VERTEX = null, VBO_FACES = null, SHADERCANVAS = null;
 let SHADERVIDEO = null, VIDEOTEXTURE = null, VIDEOTRANSFORMMAT2 = null;
@@ -295,10 +296,12 @@ function init_eventListeners(){
   CV.addEventListener('touchstart', onMouseDown, false); // for IOS
   
   CV.addEventListener('mouseup', onMouseUp, false);
-  CV.addEventListener('touchup', onMouseUp, false);
+  CV.addEventListener('touchend', onMouseUp, false);
+  CV.addEventListener('touchcancel', onMouseUp, false);
+  window.addEventListener('mouseup', onMouseUp, false);
   
   CV.addEventListener('mousemove', onMouseMove, false);
-  CV.addEventListener('touchmove', onMouseMove, false);
+  CV.addEventListener('touchmove', onMouseMove, {passive:false});
 }
 
 
@@ -312,7 +315,7 @@ function get_eventLoc(event){ // return the position of the picked point in pixe
   const canvasRect = CV.getBoundingClientRect();
   let xvp = (xPx-canvasRect.left) / canvasRect.width; // between 0 and 1
   let yvp = (yPx-canvasRect.top) / canvasRect.height; // between 0 and 1
-  xvp = -2*xvp+1; // inverse X too because it is inverted with CSS
+  xvp = 2*xvp-1; // inverse X too because it is inverted with CSS
   yvp = -2*yvp+1; // between 0 and 1, inverted
 
   // multiply if by the inverse of the projection matrix to get the vector in 3D in the camera ref:
@@ -375,7 +378,11 @@ function update_canvasTexture(){
 
 // entry point - launched by body.onload():
 function main(){
+ JeelizResizer.size_canvas({canvasId:'jeeFaceFilterCanvas',isFullScreen:false,callback:function(err,settings){if(!err) init_faceFilter(settings);}});
+}
+function init_faceFilter(videoSettings){
   JEELIZFACEFILTER.init({
+    videoSettings:videoSettings,
     canvasId: 'jeeFaceFilterCanvas',
     NNCPath: '../../../neuralNets/', // root of NN_DEFAULT.json file
     callbackReady: function(errCode, spec){
@@ -387,6 +394,7 @@ function main(){
       console.log('INFO: JEELIZFACEFILTER IS READY');
       init_scene(spec);
       init_eventListeners();
+let angle=0; const rotateBtn=document.createElement('button'); rotateBtn.textContent='Rotate: 0°'; rotateBtn.style.cssText='position:fixed;top:10px;right:10px;z-index:99999;padding:12px;background:#6633cc;color:white;border:0;border-radius:8px;font-size:18px';document.body.appendChild(rotateBtn);rotateBtn.onclick=function(){angle=(angle+90)%360;const rotation=angle===270?-90:angle;JEELIZFACEFILTER.set_videoOrientation(rotation,false);JEELIZFACEFILTER.resize();rotateBtn.textContent='Rotate: '+rotation+'°';};
     }, //end callbackReady()
 
     // called at each render iteration (drawing loop):
@@ -437,7 +445,8 @@ function main(){
         GL.enableVertexAttribArray(SHADERCANVAS.position);
         GL.enableVertexAttribArray(SHADERCANVAS.uv);
         GL.uniformMatrix4fv(SHADERCANVAS.movMatrix, false, MOVMATRIX);
-        if (PROJMATRIXNEEDSUPDATE){
+        if (PROJMATRIXNEEDSUPDATE || LASTASPECT !== aspect){
+          LASTASPECT=aspect;
           update_projMatrix();
         }
         GL.bindTexture(GL.TEXTURE_2D, CANVASTEXTURE);

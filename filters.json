@@ -19,5 +19,19 @@
     "emoji": "🤪",
     "category": "Funny",
     "path": "demos/threejs/faceDeform/"
+  },
+  {
+    "id": "fireworks",
+    "name": "Fireworks",
+    "emoji": "🎆",
+    "category": "Celebration",
+    "path": "demos/threejs/fireworks/"
+  },
+  {
+    "id": "faceDraw",
+    "name": "Face Drawing",
+    "emoji": "🖌️",
+    "category": "Funny",
+    "path": "demos/canvas2D/faceDraw/"
   }
 ]
